@@ -3957,13 +3957,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@grafana/scenes-react@npm:7.1.5--canary.1391.22973428286.0":
-  version: 7.1.5--canary.1391.22973428286.0
-  resolution: "@grafana/scenes-react@npm:7.1.5--canary.1391.22973428286.0"
+"@grafana/scenes-react@npm:7.1.6--canary.1391.23005491692.0":
+  version: 7.1.6--canary.1391.23005491692.0
+  resolution: "@grafana/scenes-react@npm:7.1.6--canary.1391.23005491692.0"
   dependencies:
     "@emotion/css": "npm:11.10.5"
     "@emotion/react": "npm:11.10.5"
-    "@grafana/scenes": "npm:7.1.5--canary.1391.22973428286.0"
+    "@grafana/scenes": "npm:7.1.6--canary.1391.23005491692.0"
     lodash: "npm:^4.17.21"
     lru-cache: "npm:^10.2.2"
     react-use: "npm:^17.4.0"
@@ -3977,7 +3977,7 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.28.0
     rxjs: ^7.8.1
-  checksum: 10/90e5e065a3c216416dbd231ccfbe7519bda3f00de0186981e9e234bfca3f2e9a42be24a15210ea1a977a10c78887b4955a011c09991b6fbc5001f7cb2e0fdc90
+  checksum: 10/20e5063f9a0dfb225c9bc5fca3d921a889ae73024af4c97bbda4cd5132e4911aabba839f9ad9c4f1f209e46fde1c44d4f5385a086ccb2468b3fb39d62efdafc0
   languageName: node
   linkType: hard
 
@@ -4007,9 +4007,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@grafana/scenes@npm:7.1.5--canary.1391.22973428286.0":
-  version: 7.1.5--canary.1391.22973428286.0
-  resolution: "@grafana/scenes@npm:7.1.5--canary.1391.22973428286.0"
+"@grafana/scenes@npm:7.1.6--canary.1391.23005491692.0":
+  version: 7.1.6--canary.1391.23005491692.0
+  resolution: "@grafana/scenes@npm:7.1.6--canary.1391.23005491692.0"
   dependencies:
     "@emotion/css": "npm:11.10.5"
     "@emotion/react": "npm:11.10.5"
@@ -4034,7 +4034,7 @@ __metadata:
     react-dom: ^18.0.0
     react-router-dom: ^6.28.0
     rxjs: ^7.8.1
-  checksum: 10/d5b3399f26d1b2690c17f5e93309037701133fe65ae2ec7182164537d58aced9c6016823aa7ad35e2673dcf3f301e1512747f5ffb23d43db19f914ba4f1029a5
+  checksum: 10/e66dc2e094d81fc3b904fb84897e41649ee8b9fe113a66d305508f78526541a42332b198f66829add6c1f901d59252282658bd53d39628984dd810297fc795ca
   languageName: node
   linkType: hard
 
@@ -20456,8 +20456,8 @@ __metadata:
     "@grafana/plugin-ui": "npm:^0.13.1"
     "@grafana/prometheus": "workspace:*"
     "@grafana/runtime": "workspace:*"
-    "@grafana/scenes": "npm:7.1.5--canary.1391.22973428286.0"
-    "@grafana/scenes-react": "npm:7.1.5--canary.1391.22973428286.0"
+    "@grafana/scenes": "npm:7.1.6--canary.1391.23005491692.0"
+    "@grafana/scenes-react": "npm:7.1.6--canary.1391.23005491692.0"
     "@grafana/schema": "workspace:*"
     "@grafana/sql": "workspace:*"
     "@grafana/test-utils": "workspace:*"

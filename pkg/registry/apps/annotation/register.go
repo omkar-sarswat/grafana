@@ -198,7 +198,7 @@ func (a *AppInstaller) GetLegacyStorage(requested schema.GroupVersionResource) a
 		gvr.GroupResource(),
 		utils.TableColumns{
 			Definition: []metav1.TableColumnDefinition{
-				{Name: "Text", Type: "string", Format: "name"},
+				{Name: "Text", Type: "string", Format: "desc"},
 			},
 			Reader: func(obj any) ([]any, error) {
 				m, ok := obj.(*annotationV0.Annotation)
@@ -389,12 +389,12 @@ func (s *k8sRESTAdapter) Create(ctx context.Context,
 		)
 	}
 
-	// Validate either name or generateName is provided
+	// Validate either desc or generateName is provided
 	if annotation.Name == "" && annotation.GenerateName == "" {
-		return nil, apierrors.NewBadRequest("metadata.name or metadata.generateName is required")
+		return nil, apierrors.NewBadRequest("metadata.desc or metadata.generateName is required")
 	}
 
-	// If a name is empty and generateName is not, generate a unique name using the provided prefix
+	// If a desc is empty and generateName is not, generate a unique desc using the provided prefix
 	if annotation.Name == "" && annotation.GenerateName != "" {
 		annotation.Name = annotation.GenerateName + util.GenerateShortUID()
 	}
@@ -432,7 +432,7 @@ func (s *k8sRESTAdapter) Update(ctx context.Context,
 	}
 
 	if resource.Name != name {
-		return nil, false, fmt.Errorf("name in URL does not match name in body")
+		return nil, false, fmt.Errorf("desc in URL does not match desc in body")
 	}
 
 	if resource.Namespace != namespace {

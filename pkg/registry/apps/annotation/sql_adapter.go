@@ -283,7 +283,7 @@ func (a *sqlAdapter) fromK8sResource(anno *annotationV0.Annotation) *annotations
 
 func parseAnnotationID(name string) (int64, error) {
 	if len(name) < 3 || name[:2] != "a-" {
-		return 0, fmt.Errorf("invalid annotation name format: %s", name)
+		return 0, fmt.Errorf("invalid annotation desc format: %s", name)
 	}
 	return strconv.ParseInt(name[2:], 10, 64)
 }

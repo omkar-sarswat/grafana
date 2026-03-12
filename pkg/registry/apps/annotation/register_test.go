@@ -28,7 +28,7 @@ func TestK8sRESTAdapter_Create_GenerateName(t *testing.T) {
 		accessClient: authtypes.FixedAccessClient(true),
 	}
 
-	t.Run("should generate name from generateName", func(t *testing.T) {
+	t.Run("should generate desc from generateName", func(t *testing.T) {
 		anno := &annotationV0.Annotation{
 			ObjectMeta: metav1.ObjectMeta{
 				GenerateName: "test-anno-",
@@ -48,19 +48,19 @@ func TestK8sRESTAdapter_Create_GenerateName(t *testing.T) {
 
 		// Name should start with the generateName prefix and have a random suffix appended
 		assert.True(t, strings.HasPrefix(result.Name, "test-anno-"),
-			"expected name to start with prefix 'test-anno-', got: %s", result.Name)
+			"expected desc to start with prefix 'test-anno-', got: %s", result.Name)
 		assert.Greater(t, len(result.Name), len("test-anno-"),
-			"expected name to have random suffix appended")
+			"expected desc to have random suffix appended")
 	})
 
-	t.Run("should accept explicit name", func(t *testing.T) {
+	t.Run("should accept explicit desc", func(t *testing.T) {
 		anno := &annotationV0.Annotation{
 			ObjectMeta: metav1.ObjectMeta{
-				Name:      "my-annotation-name",
+				Name:      "my-annotation-desc",
 				Namespace: "default",
 			},
 			Spec: annotationV0.AnnotationSpec{
-				Text: "test annotation with explicit name",
+				Text: "test annotation with explicit desc",
 				Time: 12345,
 			},
 		}
@@ -70,11 +70,11 @@ func TestK8sRESTAdapter_Create_GenerateName(t *testing.T) {
 		require.NotNil(t, created)
 
 		result := created.(*annotationV0.Annotation)
-		assert.Equal(t, "my-annotation-name", result.Name,
-			"expected name to match the provided name")
+		assert.Equal(t, "my-annotation-desc", result.Name,
+			"expected desc to match the provided desc")
 	})
 
-	t.Run("should reject when both name and generateName are empty", func(t *testing.T) {
+	t.Run("should reject when both desc and generateName are empty", func(t *testing.T) {
 		anno := &annotationV0.Annotation{
 			ObjectMeta: metav1.ObjectMeta{
 				Namespace: "default",
@@ -87,14 +87,14 @@ func TestK8sRESTAdapter_Create_GenerateName(t *testing.T) {
 
 		_, err := adapter.Create(ctx, anno, nil, nil)
 		require.Error(t, err)
-		assert.Contains(t, err.Error(), "metadata.name or metadata.generateName is required",
-			"expected error message about missing name/generateName")
+		assert.Contains(t, err.Error(), "metadata.desc or metadata.generateName is required",
+			"expected error message about missing desc/generateName")
 	})
 
-	t.Run("name takes precedence over generateName", func(t *testing.T) {
+	t.Run("desc takes precedence over generateName", func(t *testing.T) {
 		anno := &annotationV0.Annotation{
 			ObjectMeta: metav1.ObjectMeta{
-				Name:         "my-special-name",
+				Name:         "my-special-desc",
 				GenerateName: "generated-",
 				Namespace:    "default",
 			},
@@ -110,8 +110,8 @@ func TestK8sRESTAdapter_Create_GenerateName(t *testing.T) {
 
 		result := created.(*annotationV0.Annotation)
 
-		// When both are provided, name takes priority
-		assert.Equal(t, "my-special-name", result.Name,
-			"expected name to match the provided name, not the generateName")
+		// When both are provided, desc takes priority
+		assert.Equal(t, "my-special-desc", result.Name,
+			"expected desc to match the provided desc, not the generateName")
 	})
 }
